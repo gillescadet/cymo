@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="475.22089"
+   height="112.8477"
+   id="svg3263"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   version="1.0"
+   sodipodi:docname="edb_htext.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape">
+  <defs
+     id="defs3">
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       id="perspective3269" />
+  </defs>
+  <sodipodi:namedview
+     inkscape:document-units="mm"
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.979899"
+     inkscape:cx="231.2834"
+     inkscape:cy="-55.066657"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1920"
+     inkscape:window-height="1176"
+     inkscape:window-x="0"
+     inkscape:window-y="0" />
+  <metadata
+     id="metadata4">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-10.101525,-2.5253813)">
+    <rect
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.01010847;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1"
+       id="rect3236"
+       width="474.21078"
+       height="111.83759"
+       x="10.606579"
+       y="3.0304356"
+       inkscape:export-filename="D:\Doc\EDB\Logo\edbb2048png.png"
+       inkscape:export-xdpi="1755.4285"
+       inkscape:export-ydpi="1755.4285" />
+    <text
+       xml:space="preserve"
+       style="font-size:84.86901855px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Gulim;-inkscape-font-specification:Gulim"
+       x="111.70132"
+       y="90.589249"
+       id="text2426"
+       sodipodi:linespacing="125%"
+       transform="scale(1.0291842,0.9716434)"
+       inkscape:export-filename="D:\Doc\EDB\Logo\edbb2048png.png"
+       inkscape:export-xdpi="1755.4285"
+       inkscape:export-ydpi="1755.4285"><tspan
+         sodipodi:role="line"
+         id="tspan2428"
+         x="111.70132"
+         y="90.589249">Eye<tspan
+   style="fill:#ff0000"
+   id="tspan2430">D</tspan>Box</tspan></text>
+    <g
+       id="g3591"
+       transform="translate(-65.45527,-201.38074)">
+      <rect
+         inkscape:export-ydpi="1755.4285"
+         inkscape:export-xdpi="1755.4285"
+         inkscape:export-filename="D:\Doc\EDB\Logo\edbb2048png.png"
+         y="210.32997"
+         x="81.824905"
+         height="100"
+         width="100"
+         id="rect4638"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#ff0000;stroke-width:0;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:export-ydpi="1755.4285"
+         inkscape:export-xdpi="1755.4285"
+         inkscape:export-filename="D:\Doc\EDB\Logo\edbb2048png.png"
+         id="path2406"
+         d="M 98.369465,299.74009 C 96.725775,299.16732 95.568465,298.18175 94.938435,296.81824 C 94.362345,295.57149 94.335275,293.95529 94.328485,260.41081 C 94.320685,221.82049 94.199235,224.1102 96.352625,222.25188 C 98.159555,220.69254 99.527025,220.55368 113.03942,220.55731 C 126.09065,220.56081 131.10792,220.84261 136.25944,221.86152 C 152.42033,225.05781 164.34756,235.50927 168.00458,249.67872 C 170.65228,259.93765 169.25465,271.59518 164.37922,279.91688 C 157.77013,291.19777 146.05651,298.12564 130.75408,299.804 C 126.79949,300.23775 99.643755,300.18416 98.369465,299.74012 L 98.369465,299.74009 z"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0;stroke-linejoin:miter;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1" />
+      <g
+         transform="translate(-81.88708,135.38076)"
+         id="g3483">
+        <path
+           sodipodi:type="arc"
+           style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0;stroke-linejoin:miter;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1"
+           id="path4649"
+           sodipodi:cx="271.68863"
+           sodipodi:cy="274.00577"
+           sodipodi:rx="7.6478152"
+           sodipodi:ry="7.0742292"
+           d="M 279.33644,274.00577 A 7.6478152,7.0742292 0 1 1 264.04081,274.00577 A 7.6478152,7.0742292 0 1 1 279.33644,274.00577 z"
+           transform="matrix(0,-4.9033612,5.3009307,0,-1226.2736,1444.6367)" />
+        <path
+           sodipodi:type="arc"
+           style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:#ff0000;stroke-width:0;stroke-linejoin:miter;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1"
+           id="path4651"
+           sodipodi:cx="258.20938"
+           sodipodi:cy="282.80075"
+           sodipodi:rx="2.3899424"
+           sodipodi:ry="2.2943447"
+           d="M 260.59932,282.80075 A 2.3899424,2.2943447 0 1 1 255.81944,282.80075 A 2.3899424,2.2943447 0 1 1 260.59932,282.80075 z"
+           transform="matrix(0,-2.9420166,3.0646015,0,-640.45962,872.1055)" />
+      </g>
+      <text
+         inkscape:export-ydpi="1755.4285"
+         inkscape:export-xdpi="1755.4285"
+         inkscape:export-filename="D:\Doc\EDB\Logo\edbb2048png.png"
+         transform="scale(1.1245465,0.8892473)"
+         sodipodi:linespacing="125%"
+         id="text2402"
+         y="343.22025"
+         x="64.007591"
+         style="font-size:140.81277466px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#ff0000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Gulim;-inkscape-font-specification:Gulim"
+         xml:space="preserve"><tspan
+           y="343.22025"
+           x="64.007591"
+           id="tspan2404"
+           sodipodi:role="line">D</tspan></text>
+    </g>
+  </g>
+</svg>

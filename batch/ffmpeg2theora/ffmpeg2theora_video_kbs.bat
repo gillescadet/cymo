@@ -1,0 +1,1 @@
+%1 --videobitrate %2 --width %3 --endtime %4 --noaudio --keyint 25 -o %5/%6_video_%2kb.ogv --optimize --no-skeleton -v 0 %5/%7

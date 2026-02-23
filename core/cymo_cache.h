@@ -1,0 +1,231 @@
+//Gilles Cadet (October 2009)
+
+#include "cymo_core.h"
+
+#include <QHash>
+#include <QVector>
+
+namespace CYMO
+{
+
+	template <class Key, class T>
+	class Cache
+	{
+		struct Node {
+			inline Node() : keyPtr(0) {}
+			inline Node(T *data, int cost)
+				: keyPtr(0), t(data), c(cost), p(0), n(0) {}
+			const Key *keyPtr; T *t; int c; Node *p,*n;
+		};
+		Node *f, *l;
+		QHash<Key, Node> hash;		
+		void *unused;
+		int mx, total;
+		//Gilles Cadet (October 2009)
+		QVector<T *> _to_delete;
+
+		inline void unlink(Node &n) {
+			if (n.p) n.p->n = n.n;
+			if (n.n) n.n->p = n.p;
+			if (l == &n) l = n.p;
+			if (f == &n) f = n.n;
+			total -= n.c;
+			//Gilles Cadet (October 2009)			
+			//delete n.t;
+			//differ deletion
+			if (n.t && !_to_delete.contains(n.t))
+				_to_delete.append(n.t);
+			hash.remove(*n.keyPtr);
+		}
+		inline T *relink(const Key &key) {
+			typename QHash<Key, Node>::iterator i = hash.find(key);
+			if (typename QHash<Key, Node>::const_iterator(i) == hash.constEnd())
+				return 0;
+
+			Node &n = *i;
+			if (f != &n) {
+				if (n.p) n.p->n = n.n;
+				if (n.n) n.n->p = n.p;
+				if (l == &n) l = n.p;
+				n.p = 0;
+				n.n = f;
+				f->p = &n;
+				f = &n;
+			}
+			return n.t;
+		}
+
+		Q_DISABLE_COPY(Cache)
+
+	public:
+		inline explicit Cache(int maxCost = 100);
+#ifdef QT3_SUPPORT
+		inline QT3_SUPPORT_CONSTRUCTOR Cache(int maxCost, int /* dummy */)
+			: f(0), l(0), mx(maxCost), total(0) {}
+#endif
+		inline ~Cache() { 
+			clear(); 
+			Q_ASSERT_X(_to_delete.isEmpty(), "Cache::~Cache", "_to_delete not empty");
+		}
+
+		//Gilles Cadet (October 2009)
+		void garbage();
+		int to_delete_size() const;
+		T *to_delete_item(int index);
+		void to_delete_clear();
+
+		inline int maxCost() const { return mx; }
+		void setMaxCost(int m);
+		inline int totalCost() const { return total; }
+
+		inline int size() const { return hash.size(); }
+		inline int count() const { return hash.size(); }
+		inline bool isEmpty() const { return hash.isEmpty(); }
+		inline QList<Key> keys() const { return hash.keys(); }
+
+		void clear();
+
+		bool insert(const Key &key, T *object, int cost = 1);
+		T *object(const Key &key) const;
+		inline bool contains(const Key &key) const { return hash.contains(key); }
+		T *operator[](const Key &key) const;
+
+		bool remove(const Key &key);
+		T *take(const Key &key);
+
+	private:
+		void trim(int m);
+
+#ifdef QT3_SUPPORT
+		inline QT3_SUPPORT T *find(const Key &key) const { return object(key); }
+#endif
+
+	};
+
+	template <class Key, class T>
+	inline Cache<Key, T>::Cache(int amaxCost)
+		: f(0), l(0), mx(amaxCost), total(0) {}
+
+	//Gilles Cadet (October 2009)	
+	/*template <class Key, class T>
+	inline void Cache<Key,T>::clear()
+	{ while (f) { delete f->t; f = f->n; }
+	hash.clear(); l = 0; total = 0; }*/
+	
+	//differ deletion
+	template <class Key, class T>
+	inline void Cache<Key,T>::clear()
+	{ 
+		while (f) { 
+			if (f->t && !_to_delete.contains(f->t))
+				_to_delete.append(f->t); 
+			f = f->n; 
+		}
+		hash.clear(); l = 0; total = 0; 
+	}
+
+	template <class Key, class T>
+	inline void Cache<Key,T>::setMaxCost(int m)
+	{ mx = m; trim(mx); }
+
+	template <class Key, class T>
+	inline T *Cache<Key,T>::object(const Key &key) const
+	{ return const_cast<Cache<Key,T>*>(this)->relink(key); }
+
+	template <class Key, class T>
+	inline T *Cache<Key,T>::operator[](const Key &key) const
+	{ return object(key); }
+
+	template <class Key, class T>
+	inline bool Cache<Key,T>::remove(const Key &key)
+	{
+		typename QHash<Key, Node>::iterator i = hash.find(key);
+		if (typename QHash<Key, Node>::const_iterator(i) == hash.constEnd()) {
+			return false;
+		} else {
+			unlink(*i);
+			return true;
+		}
+	}
+
+	template <class Key, class T>
+	inline T *Cache<Key,T>::take(const Key &key)
+	{
+		typename QHash<Key, Node>::iterator i = hash.find(key);
+		if (i == hash.end())
+			return 0;
+
+		Node &n = *i;
+		T *t = n.t;
+		n.t = 0;
+		unlink(n);
+		return t;
+	}
+
+	template <class Key, class T>
+	bool Cache<Key,T>::insert(const Key &akey, T *aobject, int acost)
+	{
+		remove(akey);
+		if (acost > mx) {
+			//Gilles Cadet (October 2009)
+			//delete aobject;
+			//differ deletion
+			if (aobject && !_to_delete.contains(aobject))
+				_to_delete.append(aobject);
+			return false;
+		}
+		trim(mx - acost);
+		Node sn(aobject, acost);
+		typename QHash<Key, Node>::iterator i = hash.insert(akey, sn);
+		total += acost;
+		Node *n = &i.value();
+		n->keyPtr = &i.key();
+		if (f) f->p = n;
+		n->n = f;
+		f = n;
+		if (!l) l = f;
+		return true;
+	}
+
+	template <class Key, class T>
+	void Cache<Key,T>::trim(int m)
+	{
+		Node *n = l;
+		while (n && total > m) {
+			Node *u = n;
+			n = n->p;
+			if (qIsDetached(*u->t))
+				unlink(*u);
+		}
+	}
+
+	//Gilles Cadet (October 2009)
+	template <class Key, class T>
+	void Cache<Key,T>::garbage()
+	{
+		qDeleteAll(_to_delete);
+		_to_delete.clear();
+	}
+
+	//Gilles Cadet (October 2009)
+	template <class Key, class T>
+	int Cache<Key,T>::to_delete_size() const
+	{
+		return _to_delete.size();
+	}
+
+	//Gilles Cadet (October 2009)
+	template <class Key, class T>
+	T *Cache<Key,T>::to_delete_item(int index)
+	{
+		return _to_delete[index];
+	}
+
+	//Gilles Cadet (October 2009)
+	template <class Key, class T>
+	void Cache<Key,T>::to_delete_clear()
+	{
+		_to_delete.clear();
+	}
+
+}

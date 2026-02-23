@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Connector</class>
+ <widget class="QWidget" name="Connector">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>312</width>
+    <height>291</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Connector</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="1" column="1">
+    <widget class="QLabel" name="label">
+     <property name="text">
+      <string>Server</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="QLabel" name="label_2">
+     <property name="text">
+      <string>Port</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="2">
+    <widget class="QTextEdit" name="logEdit"/>
+   </item>
+   <item row="4" column="2">
+    <widget class="QPushButton" name="connectButton">
+     <property name="text">
+      <string>Connect</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="2">
+    <widget class="QSpinBox" name="portBox">
+     <property name="maximum">
+      <number>65535</number>
+     </property>
+     <property name="value">
+      <number>7777</number>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="2">
+    <widget class="QComboBox" name="serverBox">
+     <property name="editable">
+      <bool>true</bool>
+     </property>
+     <item>
+      <property name="text">
+       <string>80.69.213.158</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>93.176.20.114</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>tiny</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>monster</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>ks307807.kimsufi.com</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item row="0" column="2">
+    <widget class="QLineEdit" name="loginEdit">
+     <property name="text">
+      <string>Bob</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QLabel" name="label_3">
+     <property name="text">
+      <string>Login</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,1 @@
+%1 --audiobitrate %2 --endtime %3 --novideo -o %4/%5_audio_%2kb.ogv --optimize --no-skeleton %4/%6

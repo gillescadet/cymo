@@ -1,0 +1,10 @@
+<RCC>
+  <qresource prefix="/messenger" >
+    <file>resources/images/parle_bleu.png</file>
+    <file>resources/images/parle_gris.png</file>
+    <file>resources/images/chat_bleu.png</file>
+    <file>resources/images/chat_gris.png</file>
+    <file>resources/images/talk_bleu.png</file>
+    <file>resources/images/talk_gris.png</file>
+  </qresource>
+</RCC>

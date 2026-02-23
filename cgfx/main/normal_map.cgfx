@@ -1,0 +1,285 @@
+//Gilles Cadet (February 2010)
+
+float4x4 VIEW_INVERSE 				: ViewInverse;
+float4x4 WORLD 						: World;
+float4x4 WORLD_INVERSE_TRANSPOSE 	: WorldInverseTranspose;
+float4x4 WORLD_VIEW_PROJ 			: WorldViewProjection;
+
+#define DIFFUSE_MAP_UNIT0
+//#define SPECULAR_MAP_UNIT1
+#define NORMAL_MAP_UNIT1
+#define REFLECTION_MAP_UNIT2
+//#define REFLECTION_CUBE_UNIT1
+#define LIGHTING_MAP_UNIT3
+//#define FAKE_REFLECTION
+
+#define TRANSPARENT_PASS0
+
+#include "..\\..\\debug\\media\\programs\\shader2.cg"
+
+float FAKE_REFLECTION_COEF <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 5.0;
+    float UIStep = 0.01;
+    string UIName =  "Fake Reflection";
+> = 2.0; 
+
+float GLOSSY <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 5.0;
+    float UIStep = 0.01;
+    string UIName =  "Glossy";
+> = 0.0f; 
+
+float BUMP <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 3.0;
+    float UIStep = 0.01;
+    string UIName =  "Bumpiness";
+> = 1.0; 
+
+float KD <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 1.0;
+    float UIStep = 0.01;
+    string UIName =  "kD";
+> = 1.0; 
+
+float KS <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 1.0;
+    float UIStep = 0.01;
+    string UIName =  "kS";
+> = 1.0; 
+
+float KR <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 1.0;
+    float UIStep = 0.01;
+    string UIName =  "kR";
+> = 0.2; 
+
+float SHININESS <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 200.0;
+    float UIStep = 0.01;
+    string UIName =  "Shininess";
+> = 1.0; 
+
+float AMBIENT : Ambient <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 1.0;
+    float UIStep = 0.01;
+    string UIName =  "Ambient";
+> = {0.1f};
+
+float4 DIFFUSE_COLOR : Diffuse <
+    string UIWidget = "Color";
+    string UIName =  "Diffuse color";
+> = {0.5f,0.0f,0.0f,1.0f};
+
+float4 SPECULAR_COLOR : Specular <
+    string UIWidget = "Color";
+    string UIName =  "Specular color";
+> = {0.0f,0.5f,0.0f,1.0f};
+
+texture DIFFUSE_TEXTURE <
+    string ResourceName = "default_color.dds";
+    string UIName =  "Diffuse Texture";
+    string ResourceType = "2D";
+>;
+
+sampler2D DIFFUSE_MAP = sampler_state {
+    Texture = <DIFFUSE_TEXTURE>;
+    MinFilter = LinearMipMapLinear;
+    MagFilter = Linear;
+    WrapS = Repeat;
+    WrapT = Repeat;
+};
+
+texture SPECULAR_TEXTURE <
+    string ResourceName = "default_color.dds";
+    string UIName =  "Specular Texture";
+    string ResourceType = "2D";
+>;
+
+sampler2D SPECULAR_MAP = sampler_state {
+    Texture = <SPECULAR_TEXTURE>;
+    MinFilter = LinearMipMapLinear;
+    MagFilter = Linear;
+    WrapS = Repeat;
+    WrapT = Repeat;
+};
+
+texture NORMAL_TEXTURE <
+    string ResourceName = "default_bump_normal.dds";
+    string UIName =  "Normal-Map Texture";
+    string ResourceType = "2D";
+>;
+
+sampler2D NORMAL_MAP = sampler_state {
+    Texture = <NORMAL_TEXTURE>;
+    MinFilter = LinearMipMapLinear;
+    MagFilter = Linear;
+    WrapS = Repeat;
+    WrapT = Repeat;
+};
+
+texture REFLECTION_TEXTURE <
+    string ResourceName = "default_reflection.dds";
+    string UIName =  "Reflection Texture";
+    string ResourceType = "2D";
+>;
+
+sampler2D REFLECTION_MAP = sampler_state {
+    Texture = <REFLECTION_TEXTURE>;
+    MinFilter = LinearMipMapLinear;
+    MagFilter = Linear;
+    WrapS = Repeat;
+    WrapT = Repeat;
+};
+
+texture REFLECTION_CUBE_TEXTURE : ENVIRONMENT <
+    string ResourceName = "default_reflection.dds";
+    string UIName =  "Reflection Cube";
+    string ResourceType = "Cube";
+>;
+
+samplerCUBE REFLECTION_CUBE = sampler_state {
+    Texture = <REFLECTION_CUBE_TEXTURE>;
+    MinFilter = LinearMipMapLinear;
+    MagFilter = Linear;
+   	WrapS = ClampToEdge;
+    WrapT = ClampToEdge;
+    WrapR = ClampToEdge;
+};
+
+texture LIGHTING_TEXTURE <
+    string ResourceName = "default_color.dds";
+    string UIName =  "Lighting Texture";
+    string ResourceType = "2D";
+>;
+
+sampler2D LIGHTING_MAP = sampler_state {
+    Texture = <LIGHTING_TEXTURE>;
+    MinFilter = LinearMipMapLinear;
+    MagFilter = Linear;
+    WrapS = Repeat;
+    WrapT = Repeat;
+};
+
+float SCALE_X <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 10.0;
+    float UIStep = 0.01;
+    string UIName =  "First Map Scale X";
+> = {1.0f};
+
+float SCALE_Y <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 10.0;
+    float UIStep = 0.01;
+    string UIName =  "First Map Scale Y";
+> = {1.0f};
+
+float SCALE_DIFFUSE <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 10.0;
+    float UIStep = 0.01;
+    string UIName =  "Relative Second Map Scale";
+> = {1.0f};
+
+
+float SCALE_SPECULAR <
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 10.0;
+    float UIStep = 0.01;
+    string UIName =  "Relative Third Map Scale";
+> = {1.0f};
+
+
+
+/// Point Lamp 0 ////////////
+float3 LAMP_POS : Position <
+    string Object = "PointLight0";
+    string UIName =  "Lamp 0 Position";
+    string Space = "World";
+> = {-0.5f,2.0f,1.25f};
+
+float3 LAMP_DIFFUSE_COLOR : Diffuse <
+    string UIName =  "Lamp 0 Diffuse";
+    string Object = "Pointlight0";
+    string UIWidget = "Color";
+> = {1.0f,1.0f,1.0f};
+
+float3 LAMP_SPECULAR_COLOR : Specular <
+    string UIName =  "Lamp 0 Specular";
+    string Object = "Pointlight0";
+    string UIWidget = "Color";
+> = {1.0f,1.0f,1.0f};
+
+technique technique0 {
+	pass p0 {
+		DepthTestEnable = true;
+		DepthMask = true;
+		CullFaceEnable = false;
+#ifdef TRANSPARENT_PASS0
+		BlendEnable = true;
+		BlendFunc = int2(SrcAlpha, OneMinusSrcAlpha);
+#else
+		BlendEnable = false;
+#endif
+		DepthFunc = LEqual;
+		VertexProgram = compile arbvp1 main_vs(
+			VIEW_INVERSE, 
+			WORLD, 
+			WORLD_INVERSE_TRANSPOSE, 
+			WORLD_VIEW_PROJ, 
+			LAMP_POS);
+		FragmentProgram = compile arbfp1 main_ps(
+#ifdef USE_DIFFUSE_MAP
+			DIFFUSE_MAP,
+#endif
+#ifdef USE_SPECULAR_MAP
+			SPECULAR_MAP,
+#endif
+#ifdef USE_NORMAL_MAP
+			NORMAL_MAP, 
+#endif
+#ifdef USE_REFLECTION_MAP
+			REFLECTION_MAP,
+#endif
+#ifdef USE_REFLECTION_CUBE
+			REFLECTION_CUBE,
+#endif
+#ifdef USE_LIGHTING_MAP
+			LIGHTING_MAP,
+#endif
+#ifdef NEED_UV
+			float4(SCALE_X, SCALE_Y, SCALE_DIFFUSE, SCALE_SPECULAR),
+#endif
+#ifndef USE_DIFFUSE_MAP
+			DIFFUSE_COLOR, 
+#endif
+#ifndef USE_SPECULAR_MAP			
+			SPECULAR_COLOR, 
+#endif
+			LAMP_DIFFUSE_COLOR, 
+			LAMP_SPECULAR_COLOR, 
+			float4(KD, KS, KR, AMBIENT), //r = kd, g = ks, b = kr, a = ka
+			float4(FAKE_REFLECTION_COEF, GLOSSY, BUMP, SHININESS) //r = fake reflection, g = glossy, b = bump, a = shininess
+			);
+	}
+}

@@ -1,0 +1,15 @@
+Environnement de développement de CYMO sur ubunutu server : 
+ * wget QT4.6x for linux
+ * apt-get install g++ 
+ * apt-get install libxext-dev
+ * QT4.6x: configure, make, make install
+ * in .profile: 
+ 	PATH=/usr/local/Trolltech/Qt-4.6x/bin:$PATH
+ 	export PATH
+ * cmake
+ * RakNet 3.7x: cmake, make, make install
+ * Ogg
+ * Vorbis, Theora: ldoncfig, configure, make, make install
+ * Speex: configure, make, make install
+ * OpenAL: cmake, make, make install
+ * subversion

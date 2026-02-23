@@ -1,0 +1,14 @@
+<RCC>
+  <qresource prefix="/" >
+    <file>icons/go-previous.svg</file>
+    <file>icons/application-exit.svg</file>
+    <file>icons/edb_htext.svg</file>
+    <file>icons/preferences-system.svg</file>
+    <file>images/fps.png</file>
+    <file>logos/DirectX9.png</file>
+    <file>logos/OpenGL.png</file>
+    <file>images/blender.jpg</file>
+    <file>images/graph.jpg</file>
+    <file>images/QtOgreLogo.png</file>
+  </qresource>
+</RCC>
