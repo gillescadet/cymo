@@ -1,0 +1,61 @@
+# Build output (top-level)
+Debug/
+Release/
+debug/
+release/
+
+# Per-module object and generated directories
+**/debug/
+**/release/
+**/GeneratedFiles/
+
+# Compiled objects and binaries
+*.o
+*.a
+*.so
+*.dll
+*.lib
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# Qt generated files
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+Makefile
+.qmake.stash
+.qmake_cache
+
+# Qt Creator / qmake user files
+*.pro.user
+*.pro.user.*
+
+# Visual Studio user files
+*.vcproj.user
+*.vcxproj.user
+*.aps
+*.suo
+*.ncb
+
+# Doxygen output
+html/
+latex/
+
+# SVN
+.svn/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor temporaries
+*~
+*.swp
+*.swo
+
+# Claude Code
+.claude/
+CLAUDE.md
